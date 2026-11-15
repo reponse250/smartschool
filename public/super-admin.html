@@ -604,6 +604,213 @@
             transition: width 0.25s ease;
         }
 
+        .reset-dialog {
+            width: min(100% - 32px, 480px);
+            max-width: none;
+            max-height: min(90vh, 760px);
+            overflow: auto;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            box-shadow: 0 28px 80px rgba(2, 8, 23, 0.3);
+        }
+
+        .reset-dialog::backdrop {
+            background: rgba(5, 12, 24, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .reset-dialog-content {
+            padding: 30px;
+        }
+
+        .reset-dialog-header {
+            position: relative;
+            padding-right: 36px;
+            margin-bottom: 24px;
+        }
+
+        .reset-dialog-icon {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            margin-bottom: 18px;
+            border: 1px solid rgba(47, 110, 243, 0.16);
+            border-radius: 15px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 19px;
+        }
+
+        .reset-dialog-eyebrow {
+            color: var(--primary);
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .reset-dialog-header h2 {
+            margin: 6px 0;
+            color: var(--text-main);
+            font-size: 1.55rem;
+            letter-spacing: -0.045em;
+        }
+
+        .reset-dialog-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        #resetPasswordUser {
+            margin-top: 10px;
+            color: var(--text-main);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .reset-dialog-close {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .reset-dialog-close:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .reset-dialog-fields {
+            display: grid;
+            gap: 18px;
+        }
+
+        .reset-dialog-fields[hidden] {
+            display: none;
+        }
+
+        .reset-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .reset-field input {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font: inherit;
+            font-size: 0.9rem;
+        }
+
+        .reset-field input:focus-visible,
+        .reset-dialog button:focus-visible {
+            outline: 3px solid var(--primary-soft);
+            outline-offset: 2px;
+        }
+
+        .reset-field-help {
+            display: block;
+            margin-top: 6px;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            line-height: 1.45;
+        }
+
+        .reset-password-control {
+            display: flex;
+            gap: 8px;
+        }
+
+        .reset-password-control input {
+            min-width: 0;
+        }
+
+        .reset-password-visibility {
+            flex: 0 0 46px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg-body);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .reset-dialog-status {
+            display: none;
+            margin-top: 18px;
+            padding: 11px 13px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .reset-dialog-status[data-state="error"] {
+            display: block;
+            border-color: rgba(239, 68, 68, 0.25);
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .reset-dialog-status[data-state="success"] {
+            display: block;
+            border-color: rgba(34, 197, 94, 0.25);
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+        }
+
+        .reset-dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .reset-dialog-actions button {
+            min-height: 42px;
+            padding: 0 16px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-main);
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .reset-dialog-actions .reset-save {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .reset-dialog-actions button:disabled {
+            cursor: wait;
+            opacity: 0.65;
+        }
+
         #superNotificationDropdown {
             position: fixed;
             right: 18px;
@@ -1057,6 +1264,39 @@
         <div id="superNotificationList">Loading...</div>
     </div>
 
+    <dialog id="resetPasswordDialog" class="reset-dialog" aria-labelledby="resetPasswordTitle" aria-describedby="resetPasswordDescription">
+        <form id="resetPasswordForm" class="reset-dialog-content">
+            <div class="reset-dialog-header">
+                <div class="reset-dialog-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+                <span class="reset-dialog-eyebrow">Account security</span>
+                <h2 id="resetPasswordTitle">Set a new password</h2>
+                <p id="resetPasswordDescription">Choose a strong password for this account. You can also update the display name.</p>
+                <p id="resetPasswordUser"></p>
+                <button id="resetPasswordClose" class="reset-dialog-close" type="button" aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <div id="resetPasswordFields" class="reset-dialog-fields">
+                <div class="reset-field">
+                    <label for="resetNewPassword">New password</label>
+                    <div class="reset-password-control">
+                        <input id="resetNewPassword" type="password" autocomplete="new-password" minlength="12" maxlength="72" required placeholder="At least 12 characters">
+                        <button id="toggleResetPassword" class="reset-password-visibility" type="button" aria-label="Show password" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <small class="reset-field-help">Use at least 12 characters. Passwords are limited to 72 UTF-8 bytes.</small>
+                </div>
+                <div class="reset-field">
+                    <label for="resetNewName">Display name <span>(optional)</span></label>
+                    <input id="resetNewName" type="text" autocomplete="name" maxlength="100" placeholder="Leave blank to keep the current name">
+                    <small id="resetNameHelp" class="reset-field-help">Leave blank to keep this account's current name.</small>
+                </div>
+            </div>
+            <div id="resetPasswordStatus" class="reset-dialog-status" role="status" aria-live="polite"></div>
+            <div class="reset-dialog-actions">
+                <button id="resetPasswordCancel" type="button">Cancel</button>
+                <button id="resetPasswordSubmit" class="reset-save" type="submit">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+
     <script>
         const userForm = document.getElementById('createUserForm');
         const msgBox = document.getElementById('msg-box');
@@ -1069,6 +1309,18 @@
         const superNotifyBtn = document.getElementById('superNotifyBtn');
         const superNotificationDropdown = document.getElementById('superNotificationDropdown');
         const superNotificationList = document.getElementById('superNotificationList');
+        const resetPasswordDialog = document.getElementById('resetPasswordDialog');
+        const resetPasswordForm = document.getElementById('resetPasswordForm');
+        const resetPasswordFields = document.getElementById('resetPasswordFields');
+        const resetPasswordStatus = document.getElementById('resetPasswordStatus');
+        const resetPasswordInput = document.getElementById('resetNewPassword');
+        const resetNameInput = document.getElementById('resetNewName');
+        const resetPasswordToggle = document.getElementById('toggleResetPassword');
+        const resetPasswordSubmit = document.getElementById('resetPasswordSubmit');
+        const resetPasswordCancel = document.getElementById('resetPasswordCancel');
+        const resetPasswordClose = document.getElementById('resetPasswordClose');
+        let resetPasswordTarget = null;
+        let resetPasswordTrigger = null;
 
         function showSuperProgress() {
             superProgress.style.display = 'block';
@@ -1213,9 +1465,10 @@
                         resetButton.type = 'button';
                         resetButton.className = 'btn-mini';
                         resetButton.title = 'Reset password';
+                        resetButton.dataset.resetUserId = String(user.id);
                         resetButton.innerHTML = '<i class="fa-solid fa-key"></i>';
                         resetButton.addEventListener('click', function () {
-                            window.resetPassword(user.id, String(user.name || ''));
+                            window.resetPassword(user.id, String(user.name || ''), resetButton);
                         });
 
                         const deleteButton = document.createElement('button');
@@ -1299,20 +1552,130 @@
             }
         });
 
-        window.resetPassword = async function (id, name) {
-            const newPass = prompt('New password for ' + name + ':');
-            if (!newPass || newPass.length < 12 || new TextEncoder().encode(newPass).length > 72) {
-                return alert('Password must be at least 12 characters and no more than 72 UTF-8 bytes.');
+        window.resetPassword = function (id, name, trigger) {
+            resetPasswordTarget = id;
+            resetPasswordTrigger = trigger || document.activeElement;
+            resetPasswordForm.reset();
+            resetPasswordInput.type = 'password';
+            resetPasswordToggle.setAttribute('aria-label', 'Show password');
+            resetPasswordToggle.setAttribute('aria-pressed', 'false');
+            resetPasswordToggle.innerHTML = '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
+            resetPasswordFields.hidden = false;
+            resetPasswordSubmit.hidden = false;
+            resetPasswordSubmit.disabled = false;
+            resetPasswordSubmit.textContent = 'Save changes';
+            resetPasswordCancel.disabled = false;
+            resetPasswordCancel.textContent = 'Cancel';
+            resetPasswordStatus.removeAttribute('data-state');
+            resetPasswordStatus.textContent = '';
+            document.getElementById('resetPasswordUser').textContent = name || 'Selected account';
+            document.getElementById('resetNameHelp').textContent =
+                `Leave blank to keep ${name || 'this account'}'s current name.`;
+            resetPasswordDialog.showModal();
+            resetPasswordInput.focus();
+        };
+
+        function closeResetPasswordDialog() {
+            if (resetPasswordDialog.open && !resetPasswordSubmit.disabled) {
+                resetPasswordDialog.close();
+            }
+        }
+
+        resetPasswordCancel.addEventListener('click', closeResetPasswordDialog);
+        resetPasswordClose.addEventListener('click', closeResetPasswordDialog);
+        resetPasswordDialog.addEventListener('cancel', function (event) {
+            if (resetPasswordSubmit.disabled) event.preventDefault();
+        });
+        resetPasswordDialog.addEventListener('close', function () {
+            const targetId = resetPasswordTarget;
+            resetPasswordForm.reset();
+            resetPasswordInput.type = 'password';
+            resetPasswordToggle.setAttribute('aria-label', 'Show password');
+            resetPasswordToggle.setAttribute('aria-pressed', 'false');
+            resetPasswordToggle.innerHTML = '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
+            resetPasswordFields.hidden = false;
+            resetPasswordSubmit.hidden = false;
+            resetPasswordSubmit.disabled = false;
+            resetPasswordSubmit.textContent = 'Save changes';
+            resetPasswordCancel.disabled = false;
+            resetPasswordCancel.textContent = 'Cancel';
+            resetPasswordStatus.removeAttribute('data-state');
+            resetPasswordStatus.textContent = '';
+            let focusTarget = resetPasswordTrigger;
+            if ((!focusTarget || !focusTarget.isConnected) && targetId !== null) {
+                focusTarget = Array.from(document.querySelectorAll('[data-reset-user-id]'))
+                    .find(button => button.dataset.resetUserId === String(targetId));
+            }
+            if (focusTarget && focusTarget.isConnected) focusTarget.focus();
+            resetPasswordTarget = null;
+            resetPasswordTrigger = null;
+        });
+
+        resetPasswordToggle.addEventListener('click', function (event) {
+            const toggle = event.currentTarget;
+            const isVisible = resetPasswordInput.type === 'text';
+            resetPasswordInput.type = isVisible ? 'password' : 'text';
+            toggle.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+            toggle.setAttribute('aria-pressed', String(!isVisible));
+            toggle.innerHTML = `<i class="fa-solid ${isVisible ? 'fa-eye' : 'fa-eye-slash'}" aria-hidden="true"></i>`;
+        });
+
+        resetPasswordForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const newPassword = resetPasswordInput.value;
+            const name = resetNameInput.value.trim();
+
+            if (newPassword.length < 12 || new TextEncoder().encode(newPassword).length > 72) {
+                resetPasswordStatus.dataset.state = 'error';
+                resetPasswordStatus.textContent = 'Password must be at least 12 characters and no more than 72 UTF-8 bytes.';
+                resetPasswordInput.focus();
+                return;
+            }
+            if (name.length > 100) {
+                resetPasswordStatus.dataset.state = 'error';
+                resetPasswordStatus.textContent = 'Display name must be no more than 100 characters.';
+                resetNameInput.focus();
+                return;
             }
 
-            const res = await fetch('/users/reset-password/' + id, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ newPassword: newPass })
-            });
-            const data = await res.json();
-            alert(data.message);
-        };
+            const payload = { newPassword };
+            if (name) payload.name = name;
+            resetPasswordStatus.removeAttribute('data-state');
+            resetPasswordStatus.textContent = '';
+            resetPasswordSubmit.disabled = true;
+            resetPasswordCancel.disabled = true;
+            resetPasswordSubmit.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Saving...';
+
+            try {
+                const response = await fetch('/users/reset-password/' + resetPasswordTarget, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json().catch(() => null);
+                if (!response.ok || !data || data.status !== 'success') {
+                    throw new Error(data && data.message ? data.message : 'Unable to update this account.');
+                }
+
+                resetPasswordInput.value = '';
+                resetNameInput.value = '';
+                resetPasswordStatus.dataset.state = 'success';
+                resetPasswordStatus.textContent = data.message;
+                resetPasswordFields.hidden = true;
+                resetPasswordSubmit.disabled = false;
+                resetPasswordSubmit.hidden = true;
+                resetPasswordCancel.disabled = false;
+                resetPasswordCancel.textContent = 'Done';
+                resetPasswordCancel.focus();
+                await loadUsers();
+            } catch (error) {
+                resetPasswordStatus.dataset.state = 'error';
+                resetPasswordStatus.textContent = error.message || 'Unable to update this account.';
+                resetPasswordSubmit.disabled = false;
+                resetPasswordCancel.disabled = false;
+                resetPasswordSubmit.textContent = 'Save changes';
+            }
+        });
 
         window.deleteUser = async function (id, name) {
             if (!await window.confirmAction({

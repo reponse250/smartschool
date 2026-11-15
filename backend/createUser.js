@@ -94,6 +94,10 @@ router.put('/reset-password/:id', async (req, res) => {
     try {
         const userId = req.params.id;
         const { newPassword } = req.body;
+        const hasName = req.body.name !== undefined;
+        const name = hasName && typeof req.body.name === 'string'
+            ? req.body.name.trim()
+            : '';
 
         if (!/^[1-9]\d*$/.test(userId) || !Number.isSafeInteger(Number(userId))) {
             return res.status(400).json({ status: 'error', message: 'Invalid user ID' });
@@ -105,21 +109,37 @@ router.put('/reset-password/:id', async (req, res) => {
                 message: 'New password must be at least 12 characters and no more than 72 UTF-8 bytes'
             });
         }
+        if (
+            (hasName && typeof req.body.name !== 'string') ||
+            name.length > 100
+        ) {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Name must be a text value of no more than 100 characters'
+            });
+        }
 
         const saltRounds = 10;
         const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
 
         const database = await db.connect();
+        const updates = { password: hashedPassword };
+        if (name) updates.name = name;
         const result = await database.collection('users').updateOne(
             { id: Number(userId) },
-            { $set: { password: hashedPassword } }
+            { $set: updates }
         );
 
         if (result.matchedCount === 0) {
             return res.status(404).json({ status: 'error', message: 'User not found' });
         }
 
-        res.json({ status: 'success', message: 'Password updated successfully' });
+        res.json({
+            status: 'success',
+            message: name
+                ? 'Password and name updated successfully'
+                : 'Password updated successfully'
+        });
     } catch (err) {
         console.error('Update Password Error:', err);
         res.status(500).json({ status: 'error', message: 'Database error' });
