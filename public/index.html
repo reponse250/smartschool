@@ -300,6 +300,18 @@
     const btn = document.getElementById('loginBtn');
     const passwordInput = document.getElementById('password');
     const togglePassword = document.getElementById('togglePassword');
+    const roleRoutes = {
+        super_admin: '/super-admin.html',
+        admin: '/admin.html',
+        teacher: '/attendance.html'
+    };
+
+    function getRoleRoute(role) {
+        const normalizedRole = typeof role === 'string'
+            ? role.trim().replace(/-/g, '_')
+            : '';
+        return roleRoutes[normalizedRole] || null;
+    }
 
     togglePassword.addEventListener('click', () => {
         const isVisible = passwordInput.type === 'text';
@@ -371,17 +383,21 @@
             msgEl.style.display = 'block';
 
             if (data.status === 'success') {
+                const destination = getRoleRoute(data.role);
+                if (!destination) {
+                    btnEl.disabled = false;
+                    btnEl.textContent = 'Sign In';
+                    msgEl.style.background = '#fee2e2';
+                    msgEl.style.color = '#991b1b';
+                    msgEl.textContent = 'Your account has an unsupported role. Contact an administrator.';
+                    return;
+                }
                 msgEl.style.background = '#d1fae5';
                 msgEl.style.color = '#065f46';
                 msgEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Authentication successful.';
                 hideTopProgress();
                 setTimeout(() => {
-                    const routes = {
-                        'super_admin': '/super-admin.html',
-                        'admin': '/admin.html',
-                        'teacher': '/attendance.html'
-                    };
-                    window.location.href = routes[data.role] || '/attendance.html';
+                    window.location.replace(destination);
                 }, 1000);
                 return;
             }
@@ -426,6 +442,47 @@
     }
 
     document.getElementById('loginForm').addEventListener('submit', submitLogin);
+
+    async function restoreSignedInSession() {
+        btnEl.disabled = true;
+        btnEl.textContent = 'Checking session...';
+        let redirecting = false;
+
+        try {
+            const response = await fetch('/api/session', {
+                headers: { Accept: 'application/json' },
+                credentials: 'include',
+                cache: 'no-store'
+            });
+
+            if (response.status === 401) return;
+            if (!response.ok) {
+                throw new Error(`Session check failed (${response.status}).`);
+            }
+
+            const session = await response.json();
+            const destination = getRoleRoute(session.role);
+            if (!destination) {
+                throw new Error('The saved session has an unsupported account role.');
+            }
+
+            redirecting = true;
+            window.location.replace(destination);
+        } catch (error) {
+            console.warn('Unable to restore the saved sign-in session.', error);
+            msgEl.style.display = 'block';
+            msgEl.style.background = '#fef3c7';
+            msgEl.style.color = '#92400e';
+            msgEl.textContent = 'Could not verify your saved sign-in. Check your connection or sign in again.';
+        } finally {
+            if (!redirecting) {
+                btnEl.disabled = false;
+                btnEl.textContent = 'Sign In';
+            }
+        }
+    }
+
+    restoreSignedInSession();
 </script>
 
 <script src="assets/theme.js"></script>

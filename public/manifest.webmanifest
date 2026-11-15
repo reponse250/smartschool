@@ -3,7 +3,7 @@
   "name": "SmartSchool Mubuga",
   "short_name": "SmartSchool",
   "description": "SmartSchool Mubuga staff and attendance management.",
-  "start_url": "/attendance.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

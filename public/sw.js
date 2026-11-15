@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smartschool-attendance-v4';
+const CACHE_NAME = 'smartschool-attendance-v5';
 const APP_SHELL = [
     '/',
     '/attendance-offline.js',

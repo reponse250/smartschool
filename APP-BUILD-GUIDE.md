@@ -52,6 +52,12 @@ The website install opens the hosted app and keeps database credentials on the
 backend. Attendance entries can queue locally after signing in and loading the
 teacher list once online; other modules require an internet connection.
 
+The app opens the login/home page on every launch and checks the server session.
+If the session is still valid, it returns the user to the correct teacher,
+admin, or super-admin interface. After signing out, the next launch stays on the
+login page. Restoring a role requires an internet connection so the server can
+verify the session.
+
 ## Android
 
 Install Android Studio and its Android SDK, then run:
